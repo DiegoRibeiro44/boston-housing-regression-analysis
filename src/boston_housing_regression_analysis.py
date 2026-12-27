@@ -11,6 +11,7 @@ from sklearn.metrics import r2_score
 from sklearn.linear_model import LinearRegression
 from sklearn.neighbors import KNeighborsRegressor
 from sklearn.model_selection import train_test_split
+import matplotlib.pyplot as plt
 import pandas as pd
 import numpy as np
 import math
@@ -48,10 +49,11 @@ print(colunas)
 # Plotar diagramas de dispersão entre cada atributo e o alvo
 # ------------------------------------------------------------------------------
 
-# PARA VER OS GRÁFICOS, RETIRE O COMENTÁRIO "#" DAS DUAS LINHAS ABAIXO:
+# PARA NÃO VER OS GRÁFICOS, COMENTE COM "#" AS TRÊS LINHAS ABAIXO:
 
 for col in colunas:
     dados.plot.scatter(x=col, y='target')
+plt.show()
 
 # ------------------------------------------------------------------------------
 # Listar os coeficientes de Pearson entre cada atributo e o alvo
