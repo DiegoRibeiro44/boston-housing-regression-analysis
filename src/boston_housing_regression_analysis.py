@@ -14,7 +14,6 @@ from sklearn.model_selection import train_test_split
 import pandas as pd
 import numpy as np
 import math
-import sys
 
 from sklearn.metrics import mean_squared_error, r2_score
 
@@ -263,8 +262,6 @@ print(' COEFICIENTES:')
 print(coeficientes_com_escala)
 
 
-## sys.exit()
-
 # ------------------------------------------------------------------------------
 # Treinar e testar um regressor POLINOMIAL para graus de 1 a 4
 # ------------------------------------------------------------------------------
@@ -298,8 +295,6 @@ for g in range(1, 5):
     rmse_out = math.sqrt(mse_out)
 
     print(' %4d  %10d  %17.4f  %17.4f' % (g, X_train_poly.shape[1], rmse_in, rmse_out))
-
-sys.exit()
 
 # ------------------------------------------------------------------------------
 # Treinar e testar um regressor RIDGE para graus de 1 a 5
