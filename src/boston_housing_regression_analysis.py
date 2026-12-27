@@ -284,7 +284,9 @@ for g in range(1, 5):
     X_train_poly = pf.transform(X_train)
     X_test_poly = pf.transform(X_test)
 
-    regressor_linear = LinearRegression()
+    # tolerância menor que a padrão (1.E-6), que no scikit-learn >= 1.9 descarta
+    # parte dos termos polinomiais e altera o resultado conforme a versão
+    regressor_linear = LinearRegression(tol=1.E-15)
 
     regressor_linear = regressor_linear.fit(X_train_poly, y_train)
 
