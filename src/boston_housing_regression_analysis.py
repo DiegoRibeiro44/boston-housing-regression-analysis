@@ -430,7 +430,8 @@ for a in [0.005, 0.010, 0.015, 0.020, 0.025, 0.030, 0.035, 0.040, 0.045, 0.050]:
     X_test_poly_scaled = scaler.transform(X_test_poly)
 
     modelo = SGDRegressor(loss='epsilon_insensitive',
-                          alpha=a/10000, penalty='l2', max_iter=1000000)
+                          alpha=a/10000, penalty='l2', max_iter=1000000,
+                          random_state=0)
 
     modelo = modelo.fit(X_train_poly_scaled, y_train)
 
@@ -442,4 +443,4 @@ for a in [0.005, 0.010, 0.015, 0.020, 0.025, 0.030, 0.035, 0.040, 0.045, 0.050]:
     mse_out = mean_squared_error(y_test, y_resposta_teste)
     rmse_out = math.sqrt(mse_out)
 
-    print(' %10.3f  %3d  %17.4f  %17.4f' % (a, X_train_poly.shape[1], rmse_in, rmse_out))
+    print(' %10.7f  %3d  %17.4f  %17.4f' % (a/10000, X_train_poly.shape[1], rmse_in, rmse_out))
