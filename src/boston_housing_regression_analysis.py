@@ -11,10 +11,10 @@ from sklearn.metrics import r2_score
 from sklearn.linear_model import LinearRegression
 from sklearn.neighbors import KNeighborsRegressor
 from sklearn.model_selection import train_test_split
+import matplotlib.pyplot as plt
 import pandas as pd
 import numpy as np
 import math
-import sys
 
 from sklearn.metrics import mean_squared_error, r2_score
 
@@ -49,10 +49,11 @@ print(colunas)
 # Plotar diagramas de dispersão entre cada atributo e o alvo
 # ------------------------------------------------------------------------------
 
-# PARA VER OS GRÁFICOS, RETIRE O COMENTÁRIO "#" DAS DUAS LINHAS ABAIXO:
+# PARA NÃO VER OS GRÁFICOS, COMENTE COM "#" AS TRÊS LINHAS ABAIXO:
 
 for col in colunas:
     dados.plot.scatter(x=col, y='target')
+plt.show()
 
 # ------------------------------------------------------------------------------
 # Listar os coeficientes de Pearson entre cada atributo e o alvo
@@ -263,8 +264,6 @@ print(' COEFICIENTES:')
 print(coeficientes_com_escala)
 
 
-## sys.exit()
-
 # ------------------------------------------------------------------------------
 # Treinar e testar um regressor POLINOMIAL para graus de 1 a 4
 # ------------------------------------------------------------------------------
@@ -285,7 +284,9 @@ for g in range(1, 5):
     X_train_poly = pf.transform(X_train)
     X_test_poly = pf.transform(X_test)
 
-    regressor_linear = LinearRegression()
+    # tolerância menor que a padrão (1.E-6), que no scikit-learn >= 1.9 descarta
+    # parte dos termos polinomiais e altera o resultado conforme a versão
+    regressor_linear = LinearRegression(tol=1.E-15)
 
     regressor_linear = regressor_linear.fit(X_train_poly, y_train)
 
@@ -298,8 +299,6 @@ for g in range(1, 5):
     rmse_out = math.sqrt(mse_out)
 
     print(' %4d  %10d  %17.4f  %17.4f' % (g, X_train_poly.shape[1], rmse_in, rmse_out))
-
-sys.exit()
 
 # ------------------------------------------------------------------------------
 # Treinar e testar um regressor RIDGE para graus de 1 a 5
@@ -431,7 +430,8 @@ for a in [0.005, 0.010, 0.015, 0.020, 0.025, 0.030, 0.035, 0.040, 0.045, 0.050]:
     X_test_poly_scaled = scaler.transform(X_test_poly)
 
     modelo = SGDRegressor(loss='epsilon_insensitive',
-                          alpha=a/10000, penalty='l2', max_iter=1000000)
+                          alpha=a/10000, penalty='l2', max_iter=1000000,
+                          random_state=0)
 
     modelo = modelo.fit(X_train_poly_scaled, y_train)
 
@@ -443,4 +443,4 @@ for a in [0.005, 0.010, 0.015, 0.020, 0.025, 0.030, 0.035, 0.040, 0.045, 0.050]:
     mse_out = mean_squared_error(y_test, y_resposta_teste)
     rmse_out = math.sqrt(mse_out)
 
-    print(' %10.3f  %3d  %17.4f  %17.4f' % (a, X_train_poly.shape[1], rmse_in, rmse_out))
+    print(' %10.7f  %3d  %17.4f  %17.4f' % (a/10000, X_train_poly.shape[1], rmse_in, rmse_out))
