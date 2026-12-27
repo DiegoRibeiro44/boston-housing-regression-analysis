@@ -69,3 +69,7 @@ O script exibe os diagramas de dispersão (via `plt.show()`; feche as janelas pa
 
 - `k` e `alpha` são comparados diretamente no conjunto de teste, sem validação cruzada; os melhores valores acima tendem a ser otimistas.
 - Na regressão polinomial sem regularização, a partir do grau 3 há mais termos (560) do que amostras de treino (306): o erro de treino é zero e o RMSE de teste chega a cerca de 110, um caso extremo de *overfitting*.
+
+## Licença
+
+Código sob a [licença MIT](LICENSE). Dados, enunciados e outros materiais de terceiros seguem os termos de origem.
